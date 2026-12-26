@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Move-Up Price Gap Calculator | Homes by Dawn</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f7f5f0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.calculator {
+  max-width: 760px;
+  margin: 0 auto;
+  background: #eee9df;
+  border: 1px solid #b8ac93;
+  border-top: 5px solid #234536;
+  border-radius: 10px;
+  padding: 28px;
+}
+
+h1 {
+  color: #234536;
+  text-align: center;
+  font-size: 30px;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  color: #234536;
+  margin-top: 18px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin-top: 6px;
+  border: 1px solid #b8ac93;
+  border-radius: 5px;
+  background: white;
+  font-size: 17px;
+}
+
+button, .contact {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  background: #234536;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+
+button:hover, .contact:hover {
+  background: #345c49;
+}
+
+.reset {
+  background: transparent;
+  color: #234536;
+  border: 1px solid #234536;
+  margin-top: 10px;
+}
+
+.reset:hover {
+  background: #ded9ce;
+}
+
+.results {
+  background: white;
+  padding: 22px;
+  border-radius: 8px;
+  margin-top: 25px;
+  text-align: center;
+}
+
+.amount {
+  font-size: 30px;
+  font-weight: bold;
+  color: #234536;
+  margin: 0;
+}
+
+.result-label {
+  margin-bottom: 0;
+  color: #555555;
+}
+
+#difference {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+#message {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #b8ac93;
+  margin: 20px 0;
+}
+
+.disclaimer {
+  font-size: 12px;
+  color: #666666;
+  margin-top: 20px;
+}
+
+.brand {
+  text-align: center;
+  margin-top: 25px;
+  color: #234536;
+  font-size: 14px;
+}
+
+.brand a {
+  color: #234536;
+}
+
+@media (max-width: 500px) {
+  body { padding: 8px; }
+  .calculator { padding: 18px; }
+  h1 { font-size: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="calculator">
+
+<h1>Move-Up Price Gap Calculator</h1>
+
+<p class="subtitle">
+Thinking about moving into a larger home?
+Explore how changes in property values could affect
+the financial difference between your current home
+and your next purchase.
+</p>
+
+<form id="calculatorForm">
+
+<label for="current">
+Estimated value of your current home ($)
+</label>
+<input id="current" type="number"
+value="650000" min="1" step="any" required>
+
+<label for="next">
+Estimated price of your next home ($)
+</label>
+<input id="next" type="number"
+value="1200000" min="1" step="any" required>
+
+<label for="currentChange">
+Anticipated price change in your current home (%)
+</label>
+<input id="currentChange" type="number"
+value="-5" min="-100" step="any" required>
+
+<label for="nextChange">
+Anticipated price change in your next home (%)
+</label>
+<input id="nextChange" type="number"
+value="-5" min="-100" step="any" required>
+
+<p style="font-size:13px;color:#666666;">
+Enter a negative percentage for a price decrease
+or a positive percentage for a price increase.
+</p>
+
+<button type="submit">
+Calculate My Price Gap
+</button>
+
+<button type="reset" class="reset">
+Reset Calculator
+</button>
+
+</form>
+
+<div class="results" aria-live="polite">
+
+<p class="result-label">Original Price Gap</p>
+<p class="amount" id="originalGap">$550,000</p>
+
+<p class="result-label">New Price Gap</p>
+<p class="amount" id="newGap">$522,500</p>
+
+<hr>
+
+<p class="result-label">Change in Price Gap</p>
+<p id="difference" style="color:#234536;">$27,500</p>
+
+<p id="message" style="color:#234536;">
+Your price gap narrows.
+</p>
+
+<p id="explanation">
+The difference between your current home and your
+next home has decreased.
+</p>
+
+</div>
+
+<p class="disclaimer">
+This calculator is for educational purposes only.
+It does not include outstanding mortgages, selling
+expenses, property transfer tax, financing costs
+or other transaction expenses. The results are
+hypothetical and are not predictions of future
+property values.
+</p>
+
+<hr>
+
+<h2 style="color:#234536;text-align:center;font-size:22px;">
+Thinking About Your Next Move?
+</h2>
+
+<p style="text-align:center;">
+If you would like to understand what your current
+home may be worth and explore your options,
+I'm happy to help you work through the numbers.
+</p>
+
+<a class="contact"
+href="https://homesbydawn.ca/home-valuation"
+target="_blank" rel="noopener noreferrer">
+Find Out What Your Home Is Worth
+</a>
+
+<div class="brand">
+<strong>Dawn Stokkeland</strong><br>
+REALTOR® | eXp Realty<br>
+Greater Victoria, British Columbia<br>
+<a href="https://homesbydawn.ca"
+target="_blank" rel="noopener noreferrer">
+homesbydawn.ca
+</a>
+</div>
+
+</main>
+
+<script>
+const form = document.getElementById("calculatorForm");
+
+const currency = new Intl.NumberFormat("en-CA", {
+  style: "currency",
+  currency: "CAD",
+  maximumFractionDigits: 0
+});
+
+function calculateGap() {
+
+  const current = Number(
+    document.getElementById("current").value
+  );
+
+  const next = Number(
+    document.getElementById("next").value
+  );
+
+  const currentChange = Number(
+    document.getElementById("currentChange").value
+  );
+
+  const nextChange = Number(
+    document.getElementById("nextChange").value
+  );
+
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+
+  const originalGap = next - current;
+
+  const newCurrent =
+    current * (1 + currentChange / 100);
+
+  const newNext =
+    next * (1 + nextChange / 100);
+
+  const newGap = newNext - newCurrent;
+
+  const difference = Math.round(newGap - originalGap);
+
+  document.getElementById("originalGap").textContent =
+    currency.format(originalGap);
+
+  document.getElementById("newGap").textContent =
+    currency.format(newGap);
+
+  document.getElementById("difference").textContent =
+    currency.format(Math.abs(difference));
+
+  const message = document.getElementById("message");
+  const explanation =
+    document.getElementById("explanation");
+  const differenceText =
+    document.getElementById("difference");
+
+  if (difference < 0) {
+
+    message.textContent = "Your price gap narrows.";
+    message.style.color = "#234536";
+    differenceText.style.color = "#234536";
+
+    explanation.textContent =
+      "The difference between your current home " +
+      "and your next home has decreased.";
+
+  } else if (difference > 0) {
+
+    message.textContent = "Your price gap widens.";
+    message.style.color = "#8b4538";
+    differenceText.style.color = "#8b4538";
+
+    explanation.textContent =
+      "The difference between your current home " +
+      "and your next home has increased.";
+
+  } else {
+
+    message.textContent = "Your price gap is unchanged.";
+    message.style.color = "#234536";
+    differenceText.style.color = "#234536";
+
+    explanation.textContent =
+      "The difference between the two property " +
+      "values remains the same.";
+  }
+}
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+  calculateGap();
+});
+
+form.addEventListener("reset", function() {
+  setTimeout(calculateGap, 0);
+});
+
+calculateGap();
+</script>
+
+</body>
+</html>
